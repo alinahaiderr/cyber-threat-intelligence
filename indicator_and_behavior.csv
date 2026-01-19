@@ -1,4 +1,4 @@
-type,value,category,source,first_seen,technique,phase,confidence,comment
+     type,value,category,source,first_seen,technique,phase,confidence,comment
 url,http://blog.lilianpraskova.cz/xmlrpc.php,network-indicator,DFIR Report,2024-02-26,T1071.001,Command and control,high,Gootloader C2 URL from DFIR case
 ipv4,46.28.105.94,network-indicator,DFIR Report,2024-02-26,T1071.001,Command and control,high,Server that delivered Gootloader final stage
 file_hash,C853D91501111A873A027BD3B9B4DAB9DD940E89FCFEC51EFBB6F0DB0BA6687B,file-indicator,Internal telemetry,2025-11-20,T1059.007,Initial access,high,JavaScript file executed via wscript.exe
