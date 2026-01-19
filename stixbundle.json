@@ -1,0 +1,130 @@
+{
+    "type": "bundle",
+    "id": "bundle--00000000-1111-2222-3333-444444444444",
+    "spec_version": "2.1",
+    "objects": [
+  
+      {
+        "type": "malware",
+        "spec_version": "2.1",
+        "id": "malware--gootloader-0004",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "name": "Gootloader",
+        "is_family": true,
+        "description": "Gootloader is a JavaScript based loader distributed through SEO poisoning and compromised WordPress sites. It loads PowerShell stagers and often leads to Cobalt Strike and ransomware deployment.",
+        "malware_types": ["loader"],
+        "labels": ["gootloader"]
+      },
+  
+      {
+        "type": "indicator",
+        "spec_version": "2.1",
+        "id": "indicator--c2-url-0001",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "name": "Gootloader C2 URL",
+        "description": "C2 endpoint used in real Gootloader intrusions reported by The DFIR Report.",
+        "indicator_types": ["malicious-activity"],
+        "pattern": "[url:value = 'http://blog.lilianpraskova.cz/xmlrpc.php']",
+        "pattern_type": "stix",
+        "valid_from": "2024-02-26T00:00:00Z",
+        "confidence": 80,
+        "labels": ["gootloader", "c2"]
+      },
+  
+      {
+        "type": "indicator",
+        "spec_version": "2.1",
+        "id": "indicator--ip-0002",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "name": "Gootloader C2 IP Address",
+        "description": "IP address associated with Gootloader C2 infrastructure from The DFIR Report.",
+        "indicator_types": ["malicious-activity"],
+        "pattern": "[ipv4-addr:value = '46.28.105.94']",
+        "pattern_type": "stix",
+        "valid_from": "2024-02-26T00:00:00Z",
+        "confidence": 85,
+        "labels": ["gootloader", "infrastructure"]
+      },
+  
+      {
+        "type": "indicator",
+        "spec_version": "2.1",
+        "id": "indicator--hash-0003",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "name": "Gootloader Malicious JavaScript Hash",
+        "description": "SHA256 hash of malicious JavaScript executed through wscript.exe during an internal incident.",
+        "indicator_types": ["file-hash-watchlist"],
+        "pattern": "[file:hashes.'SHA-256' = 'C853D91501111A873A027BD3B9B4DAB9DD940E89FCFEC51EFBB6F0DB0BA6687B']",
+        "pattern_type": "stix",
+        "valid_from": "2025-11-20T00:00:00Z",
+        "confidence": 90,
+        "labels": ["gootloader", "hash"]
+      },
+  
+      {
+        "type": "attack-pattern",
+        "spec_version": "2.1",
+        "id": "attack-pattern--t1059-007",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "name": "Command and Scripting Interpreter JavaScript",
+        "external_references": [
+          {
+            "source_name": "mitre-attack",
+            "url": "https://attack.mitre.org/techniques/T1059/007/",
+            "external_id": "T1059.007"
+          }
+        ]
+      },
+  
+      {
+        "type": "relationship",
+        "spec_version": "2.1",
+        "id": "relationship--0001",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "relationship_type": "indicates",
+        "source_ref": "indicator--c2-url-0001",
+        "target_ref": "malware--gootloader-0004"
+      },
+  
+      {
+        "type": "relationship",
+        "spec_version": "2.1",
+        "id": "relationship--0002",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "relationship_type": "indicates",
+        "source_ref": "indicator--ip-0002",
+        "target_ref": "malware--gootloader-0004"
+      },
+  
+      {
+        "type": "relationship",
+        "spec_version": "2.1",
+        "id": "relationship--0003",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "relationship_type": "indicates",
+        "source_ref": "indicator--hash-0003",
+        "target_ref": "malware--gootloader-0004"
+      },
+  
+      {
+        "type": "relationship",
+        "spec_version": "2.1",
+        "id": "relationship--0004",
+        "created": "2025-11-20T10:00:00Z",
+        "modified": "2025-11-20T10:00:00Z",
+        "relationship_type": "uses",
+        "source_ref": "malware--gootloader-0004",
+        "target_ref": "attack-pattern--t1059-007"
+      }
+  
+    ]
+  }
+  

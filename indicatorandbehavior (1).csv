@@ -1,0 +1,15 @@
+type,value,category,source,first_seen,technique,phase,confidence,comment
+url,http://blog.lilianpraskova.cz/xmlrpc.php,network-indicator,DFIR Report,2024-02-26,T1071.001,Command and control,high,Gootloader C2 URL from DFIR case
+ipv4,46.28.105.94,network-indicator,DFIR Report,2024-02-26,T1071.001,Command and control,high,Server that delivered Gootloader final stage
+file_hash,C853D91501111A873A027BD3B9B4DAB9DD940E89FCFEC51EFBB6F0DB0BA6687B,file-indicator,Internal telemetry,2025-11-20,T1059.007,Initial access,high,JavaScript file executed via wscript.exe
+behavior,ZIP->JS->PowerShell->Registry,file-behavior,DFIR Report,2024-02-26,T1059.007,Execution,high,Observed Gootloader execution chain
+search_term,loan agreement template,lure-pattern,Sophos,2021-08-12,T1204.002,Initial access,medium,SEO poisoning lure likely to affect finance staff
+domain,blog.lilianpraskova.cz,C2,DFIR Report,2024-02-26,T1071.001,C2,high,DFIR confirmed C2
+ip,46.28.105.94,C2,DFIR Report,2024-02-26,T1071.001,C2,high,C2 IP reused
+file_hash,a9e3c9c4cddf7a50a18d3bcc93c571eeae44b655bfe77d7ef4b2d3edc2f64e58,loader,DFIR Report,2024-02-26,T1059.007,execution,medium,JS loader hash
+domain,akuntansi.my.id,C2,OTX Pulse,2024-11-20,T1071.001,C2,medium,From AlienVault pulse
+ip,103.147.154.45,C2,OTX Pulse,2024-11-20,T1071.001,C2,medium,Associated infra
+behavior,js_execution_wscript,technique,RedCanary,2023-01-01,T1059.007,execution,high,Repeated JS load behavior
+behavior,zip_js_chain,technique,RedCanary,2023-01-01,T1204.002,user_execution,high,ZIP→JS
+url,/wp-content/uploads/contract_form.php,malware_host,Sophos,2021-08-12,T1105,delivery,medium,Used in fake document lures
+domain,bekindserver.com,malware_host,Sophos,2021-08-12,T1071.001,C2,medium,Observed infra
